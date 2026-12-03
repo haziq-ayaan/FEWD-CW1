@@ -1,45 +1,35 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
-import { useContext } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import { AuthContext } from "./context/AuthContext";
+import AppLayout from "./components/layout/AppLayout";
+import { GuestRoute, ProtectedRoute } from "./components/layout/ProtectedRoute";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import TasksPage from "./pages/TasksPage";
+import CalendarPage from "./pages/CalendarPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
-// ✅ Protected Route Component
-const ProtectedRoute = ({ children }) => {
-  const { token } = useContext(AuthContext);
-
-  if (!token) {
-    return <Navigate to="/" />;
-  }
-
-  return children;
-};
-
-// ✅ Main App Component
-const App = () => {
+// All routes in one place. Nested routes (Lecture 4):
+// - GuestRoute wraps pages only for logged-OUT users
+// - ProtectedRoute wraps pages only for logged-IN users, which all share AppLayout
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* ✅ Public Route */}
-        <Route path="/" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        {/* ✅ Protected Route */}
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
 
-        {/* ✅ Catch-all (optional, good practice) */}
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Navigate to="/tasks" replace />} />
+            <Route path="/tasks" element={<TasksPage />} />
+            <Route path="/calendar" element={<CalendarPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
-};
-
-export default App;
+}
