@@ -1,96 +1,78 @@
 import { taskDB } from "../db/database.js";
 import { v4 as uuidv4 } from "uuid";
+import { VALID_PRIORITY, VALID_STATUS } from "../utils/validateTask.js";
 
-// ✅ Allowed values (important for validation)
-const VALID_STATUS = ["not-started", "underway", "completed"];
-const VALID_PRIORITY = ["low", "medium", "high"];
+// Every query below includes the userId, so a user can only ever read or change
+// their OWN tasks - even if they guess another task's id (prevents IDOR attacks).
 
-// ✅ CREATE TASK
-export const createTask = async (task) => {
+// CREATE
+export const createTask = async (task, userId) => {
+  const now = new Date();
+
   const newTask = {
     _id: uuidv4(),
+    userId, // always taken from the verified token, never from the request body
 
-    userId: task.userId,
+    title: task.title.trim(),
+    description: task.description?.trim() || "",
+    module: task.module?.trim() || "General",
 
-    title: task.title || "Untitled Task",
-    description: task.description || "",
-
-    module: task.module || "General",
-
-    deadline: task.deadline || null,
+    startDate: task.startDate || null,
+    deadline: task.deadline,
 
     priority: VALID_PRIORITY.includes(task.priority) ? task.priority : "medium",
-
-    status: "not-started",
-
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    status: VALID_STATUS.includes(task.status) ? task.status : "not-started",
 
     tags: Array.isArray(task.tags) ? task.tags : [],
-    estimatedHours: task.estimatedHours || 0,
-    actualHours: 0,
+    estimatedHours: Number(task.estimatedHours) || 0,
+    actualHours: Number(task.actualHours) || 0,
     notes: task.notes || "",
+
+    createdAt: now,
+    updatedAt: now,
   };
 
   return taskDB.insert(newTask);
 };
 
-// ✅ GET TASKS
+// READ - all tasks for one user, with optional server-side filters
 export const getTasksByUser = (userId, filters = {}) => {
   const query = { userId };
 
-  // ✅ filtering
   if (filters.module) query.module = filters.module;
   if (filters.priority) query.priority = filters.priority;
   if (filters.status) query.status = filters.status;
 
-  return taskDB.find(query);
+  // Soonest deadline first
+  return taskDB.find(query).sort({ deadline: 1 });
 };
 
-// ✅ UPDATE TASK
-export const updateTask = async (id, update) => {
-  // ✅ prevent overwriting critical fields
-  delete update._id;
-  delete update.userId;
-  delete update.createdAt;
+// READ - one task, only if it belongs to this user
+export const getTaskForUser = (id, userId) => taskDB.findOne({ _id: id, userId });
 
-  // ✅ validate priority
-  if (update.priority && !VALID_PRIORITY.includes(update.priority)) {
-    throw new Error("Invalid priority value");
-  }
-
-  // ✅ validate status
-  if (update.status && !VALID_STATUS.includes(update.status)) {
-    throw new Error("Invalid status value");
-  }
+// UPDATE - returns the updated task, or null if it doesn't exist / isn't theirs
+export const updateTask = async (id, userId, update) => {
+  if (update.title) update.title = update.title.trim();
+  if (update.module) update.module = update.module.trim();
+  if (update.estimatedHours !== undefined)
+    update.estimatedHours = Number(update.estimatedHours);
+  if (update.actualHours !== undefined)
+    update.actualHours = Number(update.actualHours);
 
   return taskDB.update(
-    { _id: id },
-    {
-      $set: {
-        ...update,
-        updatedAt: new Date(),
-      },
-    }
+    { _id: id, userId },
+    { $set: { ...update, updatedAt: new Date() } },
+    { returnUpdatedDocs: true }
   );
 };
 
-// ✅ DELETE TASK
-export const deleteTask = (id) => taskDB.remove({ _id: id });
-
-// ✅ UPDATE STATUS (more robust)
-export const updateStatus = async (id, status) => {
-  if (!VALID_STATUS.includes(status)) {
-    throw new Error("Invalid status value");
-  }
-
-  return taskDB.update(
-    { _id: id },
-    {
-      $set: {
-        status,
-        updatedAt: new Date(),
-      },
-    }
+// UPDATE STATUS only
+export const updateStatus = (id, userId, status) =>
+  taskDB.update(
+    { _id: id, userId },
+    { $set: { status, updatedAt: new Date() } },
+    { returnUpdatedDocs: true }
   );
-};
+
+// DELETE - returns the number of tasks removed (0 if not found / not theirs)
+export const deleteTask = (id, userId) => taskDB.remove({ _id: id, userId });
