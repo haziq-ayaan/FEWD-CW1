@@ -1,11 +1,11 @@
 import Datastore from "nedb-promises";
 
-export const taskDB = Datastore.create({
-  filename: "./db/tasks.db",
-  autoload: true,
-});
+// When the automated tests run (NODE_ENV=test) the databases live in memory only,
+// so tests never change the real data files.
+const inMemory = process.env.NODE_ENV === "test";
 
-export const userDB = Datastore.create({
-  filename: "./db/users.db",
-  autoload: true,
-});
+const store = (filename) =>
+  Datastore.create(inMemory ? {} : { filename, autoload: true });
+
+export const taskDB = store("./db/tasks.db");
+export const userDB = store("./db/users.db");
