@@ -16,9 +16,14 @@ export function ProtectedRoute() {
   return <Outlet />;
 }
 
-// The opposite: logged-in users don't need to see the login/register pages
+// The opposite: logged-in users don't need to see the login/register pages.
+// Straight after logging in this also sends the user on to the page they
+// originally asked for (saved by ProtectedRoute), or the dashboard by default.
 export function GuestRoute() {
   const { isLoggedIn } = useAuth();
-  if (isLoggedIn) return <Navigate to="/dashboard" replace />;
+  const location = useLocation();
+  if (isLoggedIn) {
+    return <Navigate to={location.state?.from?.pathname || "/dashboard"} replace />;
+  }
   return <Outlet />;
 }
