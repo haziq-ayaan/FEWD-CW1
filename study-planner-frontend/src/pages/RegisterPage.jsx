@@ -20,9 +20,8 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const usernameRef = useRef(null);
-  const passwordRef = useRef(null);
-  const confirmRef = useRef(null);
+  // useRef gives access to the <form> DOM element, so we can move focus to a field
+  const formRef = useRef(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -45,9 +44,8 @@ export default function RegisterPage() {
   };
 
   const focusFirstError = (found) => {
-    const refs = { username: usernameRef, password: passwordRef, confirm: confirmRef };
     const first = ["username", "password", "confirm"].find((f) => found[f]);
-    if (first) refs[first].current?.focus();
+    if (first) formRef.current?.querySelector(`#${first}`)?.focus();
   };
 
   const handleSubmit = async (e) => {
@@ -95,7 +93,7 @@ export default function RegisterPage() {
           </div>
         )}
 
-        <form className="form" onSubmit={handleSubmit} noValidate>
+        <form ref={formRef} className="form" onSubmit={handleSubmit} noValidate>
           <FormField
             id="username"
             label="Username"
@@ -104,7 +102,6 @@ export default function RegisterPage() {
             value={form.username}
             onChange={handleChange}
             error={errors.username}
-            ref={usernameRef}
             required
           />
           <FormField
@@ -116,7 +113,6 @@ export default function RegisterPage() {
             value={form.password}
             onChange={handleChange}
             error={errors.password}
-            ref={passwordRef}
             required
           />
           <FormField
@@ -127,7 +123,6 @@ export default function RegisterPage() {
             value={form.confirm}
             onChange={handleChange}
             error={errors.confirm}
-            ref={confirmRef}
             required
           />
           <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>

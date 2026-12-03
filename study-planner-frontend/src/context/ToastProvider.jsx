@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ToastContext } from "./ToastContext";
 
 const TOAST_DURATION = 4000; // ms
@@ -32,7 +32,7 @@ export function ToastProvider({ children }) {
     return () => pending.forEach((timer) => clearTimeout(timer));
   }, []);
 
-  const value = useMemo(() => ({ showToast }), [showToast]);
+  const value = { showToast };
 
   return (
     <ToastContext.Provider value={value}>

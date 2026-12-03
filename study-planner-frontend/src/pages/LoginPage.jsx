@@ -17,8 +17,9 @@ export default function LoginPage() {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const usernameRef = useRef(null);
-  const passwordRef = useRef(null);
+  // useRef gives access to the <form> DOM element, so we can move focus to a field
+  const formRef = useRef(null);
+  const focusField = (id) => formRef.current?.querySelector(`#${id}`)?.focus();
 
   // Message passed from the register page, e.g. "Account created"
   const notice = location.state?.notice;
@@ -45,7 +46,7 @@ export default function LoginPage() {
     setErrors(found);
     if (Object.keys(found).length > 0) {
       // Move focus to the first problem so keyboard/screen reader users find it
-      (found.username ? usernameRef : passwordRef).current?.focus();
+      focusField(found.username ? "username" : "password");
       return;
     }
 
@@ -62,7 +63,7 @@ export default function LoginPage() {
     } catch (err) {
       setFormError(err.message);
       setForm((current) => ({ ...current, password: "" }));
-      passwordRef.current?.focus();
+      focusField("password");
     } finally {
       setSubmitting(false);
     }
@@ -91,7 +92,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form className="form" onSubmit={handleSubmit} noValidate>
+        <form ref={formRef} className="form" onSubmit={handleSubmit} noValidate>
           <FormField
             id="username"
             label="Username"
@@ -99,7 +100,6 @@ export default function LoginPage() {
             value={form.username}
             onChange={handleChange}
             error={errors.username}
-            ref={usernameRef}
             required
           />
           <FormField
@@ -110,7 +110,6 @@ export default function LoginPage() {
             value={form.password}
             onChange={handleChange}
             error={errors.password}
-            ref={passwordRef}
             required
           />
           <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>

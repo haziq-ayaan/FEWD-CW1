@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import TaskForm from "../components/tasks/TaskForm";
 import useTasks from "../hooks/useTasks";
@@ -28,7 +27,7 @@ export default function NewTaskPage() {
         : "",
   };
 
-  const modules = useMemo(() => getModules(tasks), [tasks]);
+  const modules = getModules(tasks);
 
   const handleSubmit = async (taskData) => {
     const created = await addTask(taskData);

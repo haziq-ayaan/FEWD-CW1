@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import StatTile from "../components/dashboard/StatTile";
 import UpNextList from "../components/dashboard/UpNextList";
@@ -25,10 +24,11 @@ export default function DashboardPage() {
   const { tasks, status, error, reload } = useTasks();
   const { user } = useAuth();
 
-  const stats = useMemo(() => getStats(tasks), [tasks]);
-  const upNext = useMemo(() => getUpNext(tasks), [tasks]);
-  const modules = useMemo(() => getModuleProgress(tasks), [tasks]);
-  const workload = useMemo(() => getWeeklyWorkload(tasks), [tasks]);
+  // Work out everything the dashboard shows from the shared task list
+  const stats = getStats(tasks);
+  const upNext = getUpNext(tasks);
+  const modules = getModuleProgress(tasks);
+  const workload = getWeeklyWorkload(tasks);
 
   // Clicking a stat tile opens the task list already filtered to match it.
   // The task list reads its saved filters on load, so we save them first.

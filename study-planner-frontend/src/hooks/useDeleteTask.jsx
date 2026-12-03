@@ -19,7 +19,7 @@ export default function useDeleteTask({ onDeleted } = {}) {
       await removeTask(task._id);
       showToast(`Deleted "${task.title}"`);
       setTask(null);
-      onDeleted?.();
+      if (onDeleted) onDeleted();
     } catch (err) {
       showToast(`Couldn't delete the task: ${err.message}`, "error");
     } finally {

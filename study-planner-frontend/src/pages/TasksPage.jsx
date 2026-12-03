@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import TaskList from "../components/tasks/TaskList";
 import FilterBar from "../components/filters/FilterBar";
@@ -27,14 +26,14 @@ export default function TasksPage() {
     DEFAULT_FILTERS
   );
   // Merge with defaults in case an older saved version is missing a field
-  const filters = useMemo(() => ({ ...DEFAULT_FILTERS, ...savedFilters }), [savedFilters]);
+  const filters = { ...DEFAULT_FILTERS, ...savedFilters };
 
   const updateFilters = (changes) => setFilters((current) => ({ ...current, ...changes }));
   const clearFilters = () => setFilters({ ...DEFAULT_FILTERS, sort: filters.sort });
 
-  // useMemo: only re-run the filtering when the tasks or filters actually change
-  const visibleTasks = useMemo(() => filterTasks(tasks, filters), [tasks, filters]);
-  const modules = useMemo(() => getModules(tasks), [tasks]);
+  // The tasks to show: filtered and sorted copies, the originals are never changed
+  const visibleTasks = filterTasks(tasks, filters);
+  const modules = getModules(tasks);
 
   const handleStatusChange = async (task, newStatus) => {
     try {

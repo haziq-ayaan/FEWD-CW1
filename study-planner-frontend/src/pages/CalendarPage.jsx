@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import MonthGrid from "../components/calendar/MonthGrid";
 import AgendaList from "../components/calendar/AgendaList";
@@ -29,13 +29,8 @@ export default function CalendarPage() {
     setView({ year: now.getFullYear(), month: now.getMonth() });
   };
 
-  const tasksByDate = useMemo(
-    () =>
-      groupTasksByDeadline(
-        showCompleted ? tasks : tasks.filter((t) => t.status !== "completed")
-      ),
-    [tasks, showCompleted]
-  );
+  const visible = showCompleted ? tasks : tasks.filter((t) => t.status !== "completed");
+  const tasksByDate = groupTasksByDeadline(visible);
 
   const title = monthTitle(view.year, view.month);
   const prefix = `${view.year}-${String(view.month + 1).padStart(2, "0")}-`;

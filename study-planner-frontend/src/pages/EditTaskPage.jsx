@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import TaskForm from "../components/tasks/TaskForm";
 import { EmptyState, ErrorState, LoadingState } from "../components/common/StatusMessage";
@@ -23,7 +22,7 @@ export default function EditTaskPage() {
   });
 
   const task = tasks.find((t) => t._id === id);
-  const modules = useMemo(() => getModules(tasks), [tasks]);
+  const modules = getModules(tasks);
 
   if (status === "loading") return <LoadingState message="Loading task..." />;
   if (status === "error") return <ErrorState message={error} onRetry={reload} />;

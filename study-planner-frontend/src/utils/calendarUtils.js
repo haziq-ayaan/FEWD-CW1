@@ -46,7 +46,8 @@ export function buildMonthGrid(year, month) {
 export function groupTasksByDeadline(tasks) {
   return tasks.reduce((groups, task) => {
     if (!task.deadline) return groups;
-    (groups[task.deadline] ||= []).push(task);
+    if (!groups[task.deadline]) groups[task.deadline] = [];
+    groups[task.deadline].push(task);
     return groups;
   }, {});
 }

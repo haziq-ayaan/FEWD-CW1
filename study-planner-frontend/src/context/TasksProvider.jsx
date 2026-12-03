@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { TasksContext } from "./TasksContext";
 import * as api from "../services/api";
 
@@ -73,19 +73,16 @@ export function TasksProvider({ children }) {
     setTasks((current) => current.filter((t) => t._id !== id));
   }, []);
 
-  const value = useMemo(
-    () => ({
-      tasks,
-      status,
-      error,
-      reload: loadTasks,
-      addTask,
-      editTask,
-      changeStatus,
-      removeTask,
-    }),
-    [tasks, status, error, loadTasks, addTask, editTask, changeStatus, removeTask]
-  );
+  const value = {
+    tasks,
+    status,
+    error,
+    reload: loadTasks,
+    addTask,
+    editTask,
+    changeStatus,
+    removeTask,
+  };
 
   return <TasksContext.Provider value={value}>{children}</TasksContext.Provider>;
 }

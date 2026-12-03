@@ -6,16 +6,14 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 const TOKEN_KEY = "token";
 
-// An Error that also carries the HTTP status and any per-field validation errors
-// returned by the server, e.g. { deadline: "Deadline cannot be in the past" }
-export class ApiError extends Error {
-  constructor(message, status, fieldErrors = {}) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-    this.fieldErrors = fieldErrors;
-  }
-}
+// Creates an Error that also carries the HTTP status and any per-field validation
+// errors returned by the server, e.g. { deadline: "Deadline cannot be in the past" }
+const apiError = (message, status, fieldErrors = {}) => {
+  const error = new Error(message);
+  error.status = status;
+  error.fieldErrors = fieldErrors;
+  return error;
+};
 
 // AuthContext registers a function here so that ANY request that comes back
 // 401 (token missing/expired) logs the user out automatically.
@@ -42,10 +40,7 @@ async function request(path, { method = "GET", body, auth = true } = {}) {
     });
   } catch {
     // fetch only throws when the server can't be reached at all
-    throw new ApiError(
-      "Can't reach the server. Check the API is running on port 3000.",
-      0
-    );
+    throw apiError("Can't reach the server. Check the API is running on port 3000.", 0);
   }
 
   // Some responses may have no JSON body, so parse defensively
@@ -53,7 +48,7 @@ async function request(path, { method = "GET", body, auth = true } = {}) {
 
   if (!response.ok) {
     if (response.status === 401 && auth) handleUnauthorized();
-    throw new ApiError(
+    throw apiError(
       data.error || `Request failed (${response.status})`,
       response.status,
       data.errors || {}

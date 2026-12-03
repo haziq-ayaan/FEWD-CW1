@@ -22,7 +22,7 @@ const FIELD_ORDER = [
  * @param initialValues    starting form values
  * @param originalDeadline the saved deadline when editing (allows an overdue date to stay)
  * @param modules          the user's existing modules, offered as suggestions
- * @param onSubmit         async function(taskData) - throws ApiError on failure
+ * @param onSubmit         async function(taskData) - throws an error on failure
  */
 export default function TaskForm({
   initialValues = EMPTY_TASK,

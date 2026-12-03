@@ -12,14 +12,11 @@ const DARK_QUERY = "(prefers-color-scheme: dark)";
  */
 export default function useTheme() {
   const [savedTheme, setSavedTheme] = useLocalStorage(THEME_KEY, null); // null = follow OS
-  const [systemDark, setSystemDark] = useState(
-    () => window.matchMedia?.(DARK_QUERY).matches ?? false
-  );
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia(DARK_QUERY).matches);
 
   // Keep up to date if the user changes their OS setting while the app is open
   useEffect(() => {
-    const query = window.matchMedia?.(DARK_QUERY);
-    if (!query) return;
+    const query = window.matchMedia(DARK_QUERY);
     const handleChange = (e) => setSystemDark(e.matches);
     query.addEventListener("change", handleChange);
     return () => query.removeEventListener("change", handleChange); // cleanup
