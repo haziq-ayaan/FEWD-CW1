@@ -1,0 +1,17 @@
+{
+  "name": "study-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student Study Planner - React front end with a Node/Express API",
+  "scripts": {
+    "postinstall": "npm install --prefix server && npm install --prefix study-planner-frontend",
+    "dev": "concurrently --names api,web --prefix-colors blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix study-planner-frontend\"",
+    "start": "npm run dev",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server && npm test --prefix study-planner-frontend",
+    "lint": "npm run lint --prefix study-planner-frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
