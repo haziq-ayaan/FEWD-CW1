@@ -68,7 +68,7 @@ export default function RegisterPage() {
       // Log the new user straight in rather than making them type it all again
       const data = await loginUser(credentials);
       login(data.token, data.user);
-      navigate("/tasks", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       // Show field errors from the server (e.g. "username already taken")
       if (Object.keys(err.fieldErrors || {}).length > 0) {

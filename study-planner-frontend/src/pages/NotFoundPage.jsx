@@ -8,8 +8,8 @@ export default function NotFoundPage() {
       <div className="card auth-card">
         <h1>Page not found</h1>
         <p className="subtitle">We couldn't find the page you were looking for.</p>
-        <Link to="/tasks" className="btn btn-primary">
-          Go to my tasks
+        <Link to="/dashboard" className="btn btn-primary">
+          Go to the dashboard
         </Link>
       </div>
     </main>

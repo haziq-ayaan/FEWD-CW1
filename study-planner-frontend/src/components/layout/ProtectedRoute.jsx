@@ -19,6 +19,6 @@ export function ProtectedRoute() {
 // The opposite: logged-in users don't need to see the login/register pages
 export function GuestRoute() {
   const { isLoggedIn } = useAuth();
-  if (isLoggedIn) return <Navigate to="/tasks" replace />;
+  if (isLoggedIn) return <Navigate to="/dashboard" replace />;
   return <Outlet />;
 }

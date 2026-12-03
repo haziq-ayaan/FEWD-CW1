@@ -1132,3 +1132,289 @@ mark {
 .month-grid__tasks li {
   min-width: 0;
 }
+
+/* ---------------------------------------------------------------- Phase 4: dashboard */
+.muted {
+  color: var(--color-text-muted);
+}
+.theme-toggle__label {
+  font-size: var(--text-sm);
+}
+
+.dashboard {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.dashboard__summary {
+  grid-column: 1 / -1;
+}
+.dashboard__upnext {
+  grid-column: span 7;
+}
+.dashboard__modules {
+  grid-column: span 5;
+}
+.dashboard__workload {
+  grid-column: 1 / -1;
+  order: 3;
+}
+.dashboard__modules {
+  order: 2;
+}
+@media (max-width: 60rem) {
+  .dashboard__upnext,
+  .dashboard__modules {
+    grid-column: 1 / -1;
+  }
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.section-heading h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.section-heading a {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Stat tiles */
+.stat-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.stat-tile__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--tile-accent, var(--color-primary));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+a.stat-tile__link:hover {
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.stat-tile__value {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-tile__label {
+  font-weight: 600;
+}
+.stat-tile__detail {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.stat-tile--danger {
+  --tile-accent: var(--color-danger);
+}
+.stat-tile--danger .stat-tile__value {
+  color: var(--color-danger);
+}
+.stat-tile--warning {
+  --tile-accent: var(--color-warning);
+}
+.stat-tile--info {
+  --tile-accent: var(--color-info);
+}
+.stat-tile--success {
+  --tile-accent: var(--color-success);
+}
+
+/* Up next */
+.up-next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.up-next__item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.up-next__item:last-child {
+  border-bottom: none;
+}
+.up-next__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.up-next__title {
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.up-next__title:hover {
+  text-decoration: underline;
+}
+.up-next__module {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.up-next__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+/* Module progress */
+.module-progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.module-progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-0);
+}
+.module-progress__name {
+  font-weight: 600;
+}
+.module-progress__count {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-success);
+}
+
+/* Workload chart: one series, one colour; thin bars, rounded data end */
+.workload__summary {
+  color: var(--color-text-muted);
+}
+.workload__summary strong {
+  color: var(--color-text);
+}
+.workload {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.workload th,
+.workload td {
+  padding: var(--space-1) var(--space-1);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+.workload thead th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+.workload tbody tr:last-child th,
+.workload tbody tr:last-child td {
+  border-bottom: none;
+}
+.workload__row:hover {
+  background: var(--color-surface-muted);
+}
+.workload-scroll {
+  overflow-x: auto; /* never push the page wider than the screen */
+}
+.workload__week {
+  width: 1%; /* shrink to fit its content */
+  font-weight: 400;
+  white-space: nowrap;
+}
+.workload__label {
+  display: block;
+  font-weight: 600;
+}
+.workload__range {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+.workload__bar-cell {
+  width: 100%;
+  min-width: 6rem;
+}
+.workload__bar {
+  height: 0.875rem;
+  min-width: 2px;
+  background: var(--color-primary);
+  border-radius: 0 4px 4px 0; /* rounded at the data end, flat at the baseline */
+}
+.workload__row--heavy .workload__bar {
+  background: var(--color-warning);
+}
+.workload__row--overdue .workload__bar {
+  background: var(--color-danger);
+}
+.workload__num {
+  text-align: right !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.workload__flag {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 var(--space-0);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+@media (max-width: 40rem) {
+  .workload__bar-cell {
+    min-width: 3rem;
+  }
+  .workload__flag {
+    display: block;
+    width: fit-content;
+    margin: 2px 0 0 auto;
+  }
+  /* Hide the text visually but keep it as the button's name for screen readers */
+  .theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

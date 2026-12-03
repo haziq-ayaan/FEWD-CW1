@@ -57,7 +57,7 @@ export default function LoginPage() {
       });
       login(data.token, data.user);
       // Go back to the page they originally asked for, or the task list
-      const destination = location.state?.from?.pathname || "/tasks";
+      const destination = location.state?.from?.pathname || "/dashboard";
       navigate(destination, { replace: true });
     } catch (err) {
       setFormError(err.message);

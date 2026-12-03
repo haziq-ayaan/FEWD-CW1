@@ -9,7 +9,7 @@ import useToast from "../hooks/useToast";
 import useDeleteTask from "../hooks/useDeleteTask";
 import useLocalStorage from "../hooks/useLocalStorage";
 import usePageTitle from "../hooks/usePageTitle";
-import { DEFAULT_FILTERS, filterTasks, getModules } from "../utils/filterTasks";
+import { DEFAULT_FILTERS, filterTasks, filtersStorageKey, getModules } from "../utils/filterTasks";
 import { statusLabel } from "../utils/taskOptions";
 
 export default function TasksPage() {
@@ -23,7 +23,7 @@ export default function TasksPage() {
   // Filter state lives here (the parent) and is passed down to FilterBar.
   // It's saved per user in localStorage, so each user's choices are remembered.
   const [savedFilters, setFilters] = useLocalStorage(
-    `study-planner:filters:${user?.username ?? "guest"}`,
+    filtersStorageKey(user?.username),
     DEFAULT_FILTERS
   );
   // Merge with defaults in case an older saved version is missing a field

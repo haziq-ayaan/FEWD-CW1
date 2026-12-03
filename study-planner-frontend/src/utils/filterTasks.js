@@ -5,6 +5,9 @@ import { PRIORITY_RANK } from "./taskOptions";
 // "Pure" = same input always gives the same output and nothing outside is changed,
 // which makes the logic easy to reason about, reuse and test.
 
+// localStorage key for a user's saved filters (shared by the task list and dashboard)
+export const filtersStorageKey = (username) => `study-planner:filters:${username ?? "guest"}`;
+
 export const DEFAULT_FILTERS = {
   search: "",
   module: "all",
