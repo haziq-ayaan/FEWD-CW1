@@ -6,6 +6,8 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import TasksPage from "./pages/TasksPage";
 import CalendarPage from "./pages/CalendarPage";
+import NewTaskPage from "./pages/NewTaskPage";
+import EditTaskPage from "./pages/EditTaskPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 // All routes in one place. Nested routes (Lecture 4):
@@ -24,6 +26,8 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route path="/" element={<Navigate to="/tasks" replace />} />
             <Route path="/tasks" element={<TasksPage />} />
+            <Route path="/tasks/new" element={<NewTaskPage />} />
+            <Route path="/tasks/:id/edit" element={<EditTaskPage />} />
             <Route path="/calendar" element={<CalendarPage />} />
           </Route>
         </Route>
