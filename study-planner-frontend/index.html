@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Plan study tasks, track deadlines and manage your academic workload." />
     <title>Study Planner</title>
+    <script>
+      // Apply a saved light/dark choice before the page draws, to avoid a flash
+      // of the wrong theme. (useTheme keeps it updated after React loads.)
+      try {
+        var theme = JSON.parse(localStorage.getItem("study-planner:theme"));
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
