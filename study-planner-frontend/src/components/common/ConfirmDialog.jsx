@@ -28,7 +28,12 @@ export default function ConfirmDialog({
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
-      returnFocusRef.current?.focus?.();
+      // Return focus to the button that opened the dialog. If that button no longer
+      // exists (e.g. its task was just deleted), focus the main content instead so
+      // keyboard users aren't sent back to the top of the page.
+      const opener = returnFocusRef.current;
+      if (opener?.isConnected) opener.focus();
+      else document.getElementById("main-content")?.focus();
     }
   }, [open]);
 
