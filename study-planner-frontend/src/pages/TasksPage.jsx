@@ -80,6 +80,8 @@ export default function TasksPage() {
             total={tasks.length}
           />
 
+          {/* Hidden heading keeps the heading order h1 > h2 > h3 for screen reader users */}
+          <h2 className="visually-hidden">Task list</h2>
           {visibleTasks.length > 0 ? (
             <TaskList
               tasks={visibleTasks}

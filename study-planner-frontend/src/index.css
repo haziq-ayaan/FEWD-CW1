@@ -76,7 +76,7 @@
     --color-text-muted: hsl(230 10% 72%);
     --color-primary: hsl(var(--brand-h) 85% 72%);
     --color-primary-hover: hsl(var(--brand-h) 90% 80%);
-    --color-primary-soft: hsl(var(--brand-h) 30% 22%);
+    --color-primary-soft: hsl(var(--brand-h) 30% 18%);
     --color-on-primary: hsl(230 30% 10%);
     --color-danger: hsl(0 85% 74%);
     --color-danger-soft: hsl(0 35% 20%);
@@ -99,7 +99,7 @@
   --color-text-muted: hsl(230 10% 72%);
   --color-primary: hsl(var(--brand-h) 85% 72%);
   --color-primary-hover: hsl(var(--brand-h) 90% 80%);
-  --color-primary-soft: hsl(var(--brand-h) 30% 22%);
+  --color-primary-soft: hsl(var(--brand-h) 30% 18%);
   --color-on-primary: hsl(230 30% 10%);
   --color-danger: hsl(0 85% 74%);
   --color-danger-soft: hsl(0 35% 20%);
